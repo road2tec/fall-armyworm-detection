@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useCallback } from 'react'
+import extra from './i18n.extra'
 
 const D = {
   en: {
@@ -54,6 +55,9 @@ const D = {
     e_email_in_use: 'हा ईमेल आधीच नोंदणीकृत आहे.', e_bad_credentials: 'ईमेल किंवा पासवर्ड चुकीचा आहे.', e_validation_failed: 'फॉर्म तपासा. पासवर्ड किमान 8 अक्षरांचा हवा.', e_unsupported_file_type: 'असमर्थित फाइल. JPG, PNG किंवा WEBP वापरा.', e_unsupported_or_corrupt_image: 'फोटो खराब किंवा असमर्थित आहे.', e_ml_service_unavailable: 'एआय सेवा सुरू नाही.', e_file_too_large: 'फाइल खूप मोठी आहे (कमाल 12 MB).', e_default: 'काहीतरी चुकले. पुन्हा प्रयत्न करा.',
   },
 }
+
+Object.assign(D.en, extra.en)
+Object.assign(D.mr, extra.mr)
 
 const Ctx = createContext()
 export function I18nProvider({ children }) {

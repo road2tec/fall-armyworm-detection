@@ -1,0 +1,147 @@
+[
+  {
+    "at": 1,
+    "step": "",
+    "title": "AI-Based Fall Armyworm (Lashkari Ali) Detection in Maize"
+  },
+  {
+    "at": 8,
+    "step": "",
+    "title": "How the project is built"
+  },
+  {
+    "at": 23,
+    "step": "STEP 1 · HOME PAGE",
+    "title": "What the project does"
+  },
+  {
+    "at": 33,
+    "step": "STEP 1 · HOME PAGE",
+    "title": "Features and workflow"
+  },
+  {
+    "at": 43,
+    "step": "STEP 1 · HOME PAGE",
+    "title": "Honest limitations"
+  },
+  {
+    "at": 52,
+    "step": "STEP 2 · THEMES",
+    "title": "Five colour themes"
+  },
+  {
+    "at": 63,
+    "step": "STEP 3 · REGISTRATION",
+    "title": "Create a farmer account"
+  },
+  {
+    "at": 73,
+    "step": "STEP 4 · DASHBOARD",
+    "title": "The farmer dashboard"
+  },
+  {
+    "at": 83,
+    "step": "STEP 5 · ADD A FIELD",
+    "title": "Register the maize field"
+  },
+  {
+    "at": 94,
+    "step": "STEP 5 · ADD A FIELD",
+    "title": "Crop age and stage are automatic"
+  },
+  {
+    "at": 103,
+    "step": "STEP 6 · SCAN A PHOTO",
+    "title": "Upload or capture a photo"
+  },
+  {
+    "at": 114,
+    "step": "STEP 7 · AI RESULT",
+    "title": "The AI finds the larva"
+  },
+  {
+    "at": 123,
+    "step": "STEP 8 · RISK",
+    "title": "Detection and weather are combined"
+  },
+  {
+    "at": 135,
+    "step": "STEP 9 · ADVICE",
+    "title": "Clear actions for the farmer"
+  },
+  {
+    "at": 145,
+    "step": "STEP 10 · REPORT",
+    "title": "Download a PDF report"
+  },
+  {
+    "at": 150,
+    "step": "STEP 11 · TEST A WRONG PHOTO",
+    "title": "What about a different plant?"
+  },
+  {
+    "at": 161,
+    "step": "STEP 11 · TEST A WRONG PHOTO",
+    "title": "No signs found, with a caution"
+  },
+  {
+    "at": 174,
+    "step": "STEP 12 · WEATHER",
+    "title": "Live seven-day forecast"
+  },
+  {
+    "at": 181,
+    "step": "STEP 12 · WEATHER",
+    "title": "Environmental suitability"
+  },
+  {
+    "at": 189,
+    "step": "STEP 13 · HISTORY",
+    "title": "Every scan is saved"
+  },
+  {
+    "at": 195,
+    "step": "STEP 14 · ALERTS",
+    "title": "Automatic warnings"
+  },
+  {
+    "at": 200,
+    "step": "STEP 15 · GUIDE",
+    "title": "Learn to identify the pest"
+  },
+  {
+    "at": 207,
+    "step": "STEP 16 · MARATHI",
+    "title": "The whole app works in Marathi"
+  },
+  {
+    "at": 223,
+    "step": "STEP 17 · ADMIN",
+    "title": "Administrator panel"
+  },
+  {
+    "at": 229,
+    "step": "STEP 17 · ADMIN",
+    "title": "Users"
+  },
+  {
+    "at": 234,
+    "step": "STEP 17 · ADMIN",
+    "title": "Regional analytics"
+  },
+  {
+    "at": 240,
+    "step": "STEP 17 · ADMIN",
+    "title": "System & model"
+  },
+  {
+    "at": 245,
+    "step": "",
+    "title": "What students should know (be honest in your viva)"
+  },
+  {
+    "at": 260,
+    "step": "",
+    "title": "How to run it on your computer"
+  }
+]

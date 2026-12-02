@@ -1,0 +1,7 @@
+{
+  "_comment": "Throwaway accounts used only while recording the demo video, in their own database which is dropped before and after.",
+  "database": "faw_demo",
+  "port": 5056,
+  "farmer": { "name": "Demo Farmer", "email": "demo.farmer@example.test", "password": "demo-farmer-pass-01" },
+  "admin": { "email": "demo.admin@example.test", "password": "demo-admin-pass-01" }
+}

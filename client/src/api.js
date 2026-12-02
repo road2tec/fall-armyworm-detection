@@ -1,4 +1,5 @@
 const tok = () => { try { return localStorage.getItem('token') } catch { return null } }
+export const hasToken = () => !!tok()
 export const setToken = (t) => { try { t ? localStorage.setItem('token', t) : localStorage.removeItem('token') } catch {} }
 
 export async function api(path, { method = 'GET', body, form } = {}) {

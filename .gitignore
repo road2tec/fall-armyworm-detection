@@ -16,3 +16,8 @@ server/assets/fonts/
 tests/images/**/*.jpg
 tests/images/**/*.png
 client/e2e/screenshots/
+# generated demo output (rebuild with client/e2e/record-demo.mjs and make-guide.mjs)
+documentation/demo/*.mp4
+documentation/demo/*.pdf
+documentation/demo/steps/
+documentation/demo/tmp/

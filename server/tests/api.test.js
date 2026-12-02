@@ -45,6 +45,10 @@ test('scan runs real detection, saves, and is private', async () => {
   await request(app).post('/api/scans').set('Authorization', 'Bearer ' + other).field('fieldId', fieldId).attach('image', sample).expect(404);
 });
 
+test('session checks are not rate limited (only password attempts are)', async () => {
+  for (let i = 0; i < 120; i++) await request(app).get('/api/auth/me').set('Authorization', 'Bearer ' + token).expect(200);
+});
+
 test('invalid uploads rejected', async () => {
   await request(app).post('/api/scans').set('Authorization', 'Bearer ' + token).attach('image', Buffer.from('hello'), { filename: 'a.txt', contentType: 'text/plain' }).expect(415);
   await request(app).post('/api/scans').set('Authorization', 'Bearer ' + token).attach('image', Buffer.from('hello'), { filename: 'a.jpg', contentType: 'image/jpeg' }).expect(422);

@@ -18,6 +18,11 @@ Or manually:
     cd server && npm install && copy .env.example .env && node index.js     (http://localhost:5000)
     cd client && npm install && npm run build                               (dev: npm run dev, port 5173)
 
+## Themes, tests and demo
+- Five switchable themes: see `documentation/THEMES.md`.
+- `cd server && npm test` (API) and `cd client && npm test` (themes); `npm run e2e` for the browser checks.
+- Demo video and student handout: `node client/e2e/record-demo.mjs`, then `node client/e2e/make-guide.mjs` (output in `documentation/demo/`).
+
 ## Admin account
 Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `server/.env` before first start; the account is created automatically. Change the default password.
 

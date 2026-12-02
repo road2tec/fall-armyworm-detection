@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Chart as C, CategoryScale, LinearScale, BarElement, LineElement, PointElement, Tooltip, Legend } from 'chart.js'
+import { Chart as C, CategoryScale, LinearScale, BarController, BarElement, LineController, LineElement, PointElement, Tooltip, Legend } from 'chart.js'
 import { Chart } from 'react-chartjs-2'
 import { api, blobUrl, download } from '../api'
 import { useI18n } from '../i18n'
 import { useAuth } from '../App'
+import { useChartColors, chartOptions } from '../theme/useChartColors'
 
-C.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, Tooltip, Legend)
+// the mixed weather chart uses the generic <Chart>, which needs both controllers registered explicitly
+C.register(CategoryScale, LinearScale, BarController, BarElement, LineController, LineElement, PointElement, Tooltip, Legend)
 
 const errMsg = (t, e) => (t('e_' + e.message) !== 'e_' + e.message ? t('e_' + e.message) : t('e_default'))
 export const RiskBadge = ({ level }) => { const { t } = useI18n(); return <span className={'badge-risk risk-' + (level || 'unknown')}>{t('risk_' + (level || 'unknown'))}</span> }
@@ -221,15 +223,15 @@ export function History() {
     <>
       <div className="d-flex justify-content-between mb-3"><h3>{t('history')}</h3><button className="btn btn-outline-primary btn-sm" onClick={() => download('/scans.csv', 'scans.csv')}><i className="bi bi-filetype-csv me-1" />{t('exportCsv')}</button></div>
       {s.length === 0 ? <div className="panel"><Empty icon="bi-clock-history" title={t('noScans')} help={t('noScansHelp')}><Link to="/app/scan" className="btn btn-accent">{t('scan')}</Link></Empty></div> :
-        <div className="panel table-responsive"><table className="table align-middle mb-0"><thead><tr><th>{t('date')}</th><th>{t('filterField')}</th><th>{t('result')}</th><th>{t('combined')}</th><th /></tr></thead>
-          <tbody>{s.map((x) => <tr key={x._id}><td>{fmt(x.createdAt)}</td><td>{x.field?.name || '-'}</td><td>{t('v_' + x.result.verdict)}</td><td><RiskBadge level={x.risk?.level} /></td><td><Link to={'/app/scans/' + x._id}>{t('result')}</Link></td></tr>)}</tbody></table></div>}
+        <div className="panel table-responsive"><table className="table table-stack align-middle mb-0"><thead><tr><th>{t('date')}</th><th>{t('filterField')}</th><th>{t('result')}</th><th>{t('combined')}</th><th /></tr></thead>
+          <tbody>{s.map((x) => <tr key={x._id}><td data-label={t('date')}>{fmt(x.createdAt)}</td><td data-label={t('filterField')}>{x.field?.name || '-'}</td><td data-label={t('result')}>{t('v_' + x.result.verdict)}</td><td data-label={t('combined')}><RiskBadge level={x.risk?.level} /></td><td><Link to={'/app/scans/' + x._id}>{t('result')}</Link></td></tr>)}</tbody></table></div>}
     </>
   )
 }
 
 // ---------------- Weather / outlook
 export function Weather() {
-  const { t } = useI18n(); const [fields] = useLoad(() => api('/fields')); const [fid, setFid] = useState(''); const [p, setP] = useState(null); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false)
+  const { t } = useI18n(); const c = useChartColors(); const [fields] = useLoad(() => api('/fields')); const [fid, setFid] = useState(''); const [p, setP] = useState(null); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false)
   useEffect(() => { if (fields?.length && !fid) setFid(fields[0]._id) }, [fields]) // eslint-disable-line
   const load = useCallback(() => { if (!fid) return; setBusy(true); setErr(''); setP(null); api(`/fields/${fid}/prediction`).then(setP).catch((e) => setErr(errMsg(t, e))).finally(() => setBusy(false)) }, [fid]) // eslint-disable-line
   useEffect(load, [load])
@@ -247,12 +249,12 @@ export function Weather() {
           {[['temperature', w.current.temperature_2m + ' °C'], ['humidity', w.current.relative_humidity_2m + ' %'], ['rainfall', w.current.precipitation + ' mm'], ['wind', w.current.wind_speed_10m + ' km/h']].map(([k, v]) => <div className="col-6 col-lg-3" key={k}><div className="panel stat"><div className="n">{v}</div><div className="l">{t(k)}</div></div></div>)}</div>
         <div className="small text-muted mb-2">{t('source')}: {w.source} · {t('updated')}: {w.fetched_at}{w.cached && ' · ' + t('cachedData')}</div>
         <div className="panel mb-3"><h5>{t('forecast7')}</h5>
-          <Chart type="bar" height={110} data={{ labels: d.time.map((x) => x.slice(5)), datasets: [
-            { type: 'line', label: t('maxT') + ' °C', data: d.temperature_2m_max, borderColor: '#b3261e', backgroundColor: '#b3261e', yAxisID: 'y' },
-            { type: 'line', label: t('minT') + ' °C', data: d.temperature_2m_min, borderColor: '#2f6b3f', backgroundColor: '#2f6b3f', yAxisID: 'y' },
-            { type: 'bar', label: t('rainfall') + ' mm', data: d.precipitation_sum, backgroundColor: '#8fb4d9', yAxisID: 'y1' }] }}
-            options={{ responsive: true, scales: { y: { title: { display: true, text: '°C' } }, y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'mm' } } } }} /></div>
-        <div className="row g-2 mb-3">{d.time.map((x, i) => <div className="col" key={x} style={{ minWidth: 110 }}><div className="panel text-center p-2 small"><b>{x.slice(5)}</b><div>{d.temperature_2m_max[i]}° / {d.temperature_2m_min[i]}°</div><div>{d.precipitation_sum[i]} mm ({d.precipitation_probability_max[i] ?? '-'}%)</div></div></div>)}</div>
+          <div className="chart-box"><Chart type="bar" data={{ labels: d.time.map((x) => x.slice(5)), datasets: [
+            { type: 'line', label: t('maxT') + ' °C', data: d.temperature_2m_max, borderColor: c.danger, backgroundColor: c.danger, yAxisID: 'y' },
+            { type: 'line', label: t('minT') + ' °C', data: d.temperature_2m_min, borderColor: c.primary, backgroundColor: c.primary, yAxisID: 'y' },
+            { type: 'bar', label: t('rainfall') + ' mm', data: d.precipitation_sum, backgroundColor: c.bar, yAxisID: 'y1' }] }}
+            options={chartOptions(c, { x: {}, y: { title: { display: true, text: '°C' } }, y1: { position: 'right', beginAtZero: true, suggestedMax: 5, grid: { drawOnChartArea: false }, title: { display: true, text: 'mm' } } })} /></div></div>
+        <div className="day-grid mb-3">{d.time.map((x, i) => <div className="panel text-center p-2 small" key={x}><b>{x.slice(5)}</b><div>{d.temperature_2m_max[i]}° / {d.temperature_2m_min[i]}°</div><div>{d.precipitation_sum[i]} mm ({d.precipitation_probability_max[i] ?? '-'}%)</div></div>)}</div>
         {p.suitability && <div className="panel"><h5>{t('forecast')} - {t('suitabilityTitle')}</h5><RiskBadge level={p.suitability.level} />
           <div className="mt-2">{t('cropStage')}: <b>{t(p.crop.stage)}</b> · {t('cropAge')}: <b>{p.crop.ageDays} {t('days')}</b> · {t('gdd')}: <b>{p.suitability.weekly_gdd}</b> (base {p.suitability.gdd_base_c} °C)</div>
           <div className="small text-muted mt-2">{t('suitabilityNote')}</div></div>}

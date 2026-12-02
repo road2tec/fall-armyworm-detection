@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Student Guide - Fall Armyworm Detection</title>
+<style>
+body{font:11pt/1.5 "Segoe UI","Nirmala UI",sans-serif;color:#1d2a21;margin:0}
+h1{color:#14532d;font-size:21pt;margin:0 0 4px}h2{color:#14532d;font-size:14pt;border-bottom:2px solid #fcd34d;padding-bottom:3px;margin:18px 0 8px}
+h3{color:#14532d;font-size:11.5pt;margin:0 0 4px}table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:1px solid #d9e0ce;padding:5px 8px;text-align:left;vertical-align:top}th{background:#eef2e6}
+.step{break-inside:avoid;margin-bottom:14px}.step img{width:82%;border:1px solid #d9e0ce;border-radius:6px;display:block;margin-top:5px}
+.flow{background:#f4f7ee;border-radius:8px;padding:10px 14px;font-weight:600}code{background:#eef2e6;padding:1px 4px;border-radius:3px;font-size:9.5pt}
+.q{break-inside:avoid;margin-bottom:8px}li{margin-bottom:2px}p{margin:4px 0}
+</style></head><body>
+<h1>AI-Based Fall Armyworm (Lashkari Ali) Detection in Maize</h1>
+<p>Student guide to your project. Watch <b>FAW_Project_Demo.mp4</b> (under 5 minutes, captions, no voice) together with this guide.</p>
+
+<h2>1. The problem and the idea</h2>
+<p>Fall Armyworm (<i>Spodoptera frugiperda</i>) damages maize. Farmers often notice it late. This web app lets a farmer register a field, photograph the plant, get an AI check, see the weather outlook and read what to do next, in English or Marathi.</p>
+
+<h2>2. How it is built</h2>
+<p class="flow">React website &rarr; Node.js + Express server &rarr; MongoDB database<br>Express server &rarr; Python FastAPI service &rarr; YOLOv8 AI model and Open-Meteo weather</p>
+<table>
+<tr><th>Part</th><th>Folder</th><th>What it does</th></tr>
+<tr><td>Frontend (React, Bootstrap, Chart.js)</td><td><code>client/</code></td><td>All screens, themes, languages, charts</td></tr>
+<tr><td>Backend (Node.js, Express)</td><td><code>server/</code></td><td>Login, fields, scans, alerts, PDF reports, admin</td></tr>
+<tr><td>Database (MongoDB)</td><td><code>server/models/</code></td><td>Users, fields, scans, notifications, feedback, settings, logs</td></tr>
+<tr><td>AI service (Python, FastAPI)</td><td><code>ml_service/</code></td><td>Image quality check, YOLOv8 detection, weather, suitability index</td></tr>
+<tr><td>AI model</td><td><code>models/detection/</code></td><td>SambaGuard-v2 (YOLOv8s, Apache-2.0)</td></tr>
+</table>
+
+<h2>3. What happens when a photo is scanned</h2>
+<ol>
+<li>React sends the photo and the chosen field to Express (<code>POST /api/scans</code>).</li>
+<li>Express checks that you are logged in and that the file is a JPG, PNG or WEBP.</li>
+<li>Python rotates the photo correctly and checks blur and brightness.</li>
+<li>YOLOv8 looks for egg, frass (droppings), larva and larval damage.</li>
+<li>A larva with confidence 0.5 or more is reported as "larva detected". Weaker evidence is reported as suspected or uncertain.</li>
+<li>If the field has a location, real weather is fetched and a low, medium or high suitability level is worked out from temperature, humidity, rain and crop stage.</li>
+<li>Express combines both into the risk level, saves the result in MongoDB and creates an alert if needed.</li>
+</ol>
+<p><b>Risk rules:</b> larva detected = High. Suspected damage, or highly suitable weather = Medium. Nothing found and weather not highly suitable = Low. Bad photo or missing weather = Insufficient evidence.</p>
+
+<h2>4. Step by step</h2>
+<div class="step"><h3>Step 1-2. Home page and themes</h3><p>The home page explains the features. The palette button offers five colour themes.</p><img src="steps/01-home.png"></div>
+<div class="step"><h3>Step 3-4. Register and dashboard</h3><p>Create an account (password of at least 8 characters). A new dashboard is empty until you add data.</p><img src="steps/02-register.png"></div>
+<div class="step"><h3>Step 5. Add a maize field</h3><p>Open My fields, then Add field. Enter name, location (or use GPS) and sowing date.</p><img src="steps/03-add-field.png"></div>
+<div class="step"><h3>Crop age and stage</h3><p>The app calculates both from the sowing date. You can correct the stage.</p><img src="steps/04-fields.png"></div>
+<div class="step"><h3>Step 6-7. Scan a photo</h3><p>Open Scan crop, choose the field, upload a photo or open the camera, then Analyse image.</p><img src="steps/05-result.png"></div>
+<div class="step"><h3>Step 8-10. Risk, advice and report</h3><p>Read the combined risk and recommended actions. Download a PDF in English or Marathi.</p><img src="steps/06-risk-advice.png"></div>
+<div class="step"><h3>Step 11. Test with a wrong photo</h3><p>A tomato plant gives "no visible signs". The app cannot yet recognise that it is not maize.</p><img src="steps/07-negative.png"></div>
+<div class="step"><h3>Step 12. Weather and outlook</h3><p>Seven-day forecast from Open-Meteo and the suitability level.</p><img src="steps/08-weather.png"></div>
+<div class="step"><h3>Step 13. History</h3><p>All scans, with CSV export.</p><img src="steps/09-history.png"></div>
+<div class="step"><h3>Step 14. Alerts</h3><p>Warnings created from scans and daily weather checks.</p><img src="steps/10-alerts.png"></div>
+<div class="step"><h3>Step 15-16. Guide and Marathi</h3><p>Identification guide, and the language switch for farmers.</p><img src="steps/11-marathi.png"></div>
+<div class="step"><h3>Step 17. Administrator</h3><p>Manage users, review flagged photos, see district-wise counts, settings and model status.</p><img src="steps/12-admin.png"></div>
+
+<h2>5. Run it on your computer (Windows)</h2>
+<ol>
+<li>Install Python 3.10, Node.js and MongoDB (as a Windows service).</li>
+<li>Copy the whole project folder. Check that <code>models/detection/faw_yolov8s_v2.pt</code> is present (source: huggingface.co/ndunge23/SambaGuard-v2).</li>
+<li>Before the first start, copy <code>server/.env.example</code> to <code>server/.env</code> and set your own <code>JWT_SECRET</code>, <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code>. The admin account is created automatically.</li>
+<li>Double-click <code>start_project.bat</code>. The first run needs internet and takes longer.</li>
+<li>Open <code>http://localhost:5000</code>. Weather also needs internet.</li>
+</ol>
+
+<h2>6. Limitations (say these honestly)</h2>
+<ul>
+<li>The AI model was published by others; this project did not train it.</li>
+<li>Its published validation accuracy is mAP@0.5 = 0.347 overall; larva class 0.726 with recall 0.716. This is below the project target of 0.85. It has not been independently tested here.</li>
+<li>It can confuse other caterpillars with Fall Armyworm and cannot tell whether a plant is maize.</li>
+<li>There is no trained seven-day prediction model (no verified infestation data). The outlook is a rule-based index, not a probability.</li>
+<li>Leaf damage percentage is not available. Email, SMS and WhatsApp alerts are not implemented.</li>
+</ul>
+
+<h2>7. Likely viva questions</h2>
+<div class="q"><b>Why a separate Python service?</b><p>The AI libraries are in Python, while the web server is in Node.js. They talk over HTTP.</p></div>
+<div class="q"><b>What is YOLOv8?</b><p>An object detection model that predicts boxes, classes and confidence scores in one pass over the image.</p></div>
+<div class="q"><b>What is mAP@0.5?</b><p>Mean average precision across classes, counting a box as correct when it overlaps the true box by at least 50%.</p></div>
+<div class="q"><b>Why not say "healthy" when nothing is found?</b><p>The model may miss a pest. "No visible signs found" is the honest statement.</p></div>
+<div class="q"><b>How is data protected?</b><p>Passwords are hashed, login uses tokens, and farmers can only open their own records.</p></div>
+
+<h2>8. Future work</h2>
+<p>Fine-tune the detector on the KaraAgro AI Maize dataset (doi:10.7910/DVN/CXUMDS) with a GPU; add a "is this maize?" check; add leaf segmentation for damage percentage; collect field observations to train an XGBoost seven-day predictor.</p>
+<p style="font-size:9pt;color:#566359">Demo photos from Wikimedia Commons under CC licences; authors and links are in tests/images/SOURCES.json.</p>
+</body></html>

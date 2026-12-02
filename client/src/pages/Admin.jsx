@@ -5,6 +5,7 @@ import { Bar } from 'react-chartjs-2'
 import { api } from '../api'
 import { useI18n } from '../i18n'
 import { RiskBadge } from './Farmer'
+import { useChartColors, chartOptions } from '../theme/useChartColors'
 
 C.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend)
 const TABS = [['overview', 'adminOverview'], ['users', 'users'], ['review', 'review'], ['regional', 'regional'], ['settings', 'settings'], ['system', 'system']]
@@ -20,7 +21,7 @@ export function Admin() {
   const { t } = useI18n(); const [tab, setTab] = useState('overview')
   return (
     <div className="row g-3">
-      <div className="col-lg-3"><div className="panel d-grid gap-1">{TABS.map(([k, l]) => <a href="#" key={k} className={'sidebar-link' + (tab === k ? ' active' : '')} onClick={(e) => { e.preventDefault(); setTab(k) }}>{t(l)}</a>)}</div></div>
+      <div className="col-lg-3"><div className="panel d-grid gap-1 p-2">{TABS.map(([k, l]) => <a href="#" key={k} className={'sidebar-link' + (tab === k ? ' active' : '')} onClick={(e) => { e.preventDefault(); setTab(k) }}>{t(l)}</a>)}</div></div>
       <div className="col-lg-9">{{ overview: <Overview />, users: <Users />, review: <Review />, regional: <Regional />, settings: <Settings />, system: <System /> }[tab]}</div>
     </div>
   )
@@ -45,9 +46,9 @@ function Review() {
       <td className="text-nowrap"><Link className="btn btn-sm btn-outline-primary me-1" to={'/app/scans/' + s._id}>{t('result')}</Link><button className="btn btn-sm btn-outline-success me-1" onClick={() => set(s._id, 'confirmed')}>{t('confirm')}</button><button className="btn btn-sm btn-outline-warning" onClick={() => set(s._id, 'corrected')}>OK</button></td></tr>)}</tbody></table>}</div></Wait>
 }
 function Regional() {
-  const { t } = useI18n(); const [d, err] = useData('/admin/regional')
+  const { t } = useI18n(); const c = useChartColors(); const [d, err] = useData('/admin/regional')
   return <Wait d={d} err={err}><div className="panel"><h5>{t('regional')}</h5><p className="small text-muted">{t('noObs')}</p>
-    {d?.length ? <><Bar data={{ labels: d.map((x) => x._id.district || '-'), datasets: [{ label: t('obs'), data: d.map((x) => x.observations), backgroundColor: '#8fb4d9' }, { label: t('suspected'), data: d.map((x) => x.suspected), backgroundColor: '#e8b923' }, { label: t('larvaCount'), data: d.map((x) => x.larva), backgroundColor: '#b3261e' }] }} />
+    {d?.length ? <><div className="chart-box"><Bar options={chartOptions(c, { x: {}, y: { beginAtZero: true } })} data={{ labels: d.map((x) => x._id.district || '-'), datasets: [{ label: t('obs'), data: d.map((x) => x.observations), backgroundColor: c.bar }, { label: t('suspected'), data: d.map((x) => x.suspected), backgroundColor: c.accent }, { label: t('larvaCount'), data: d.map((x) => x.larva), backgroundColor: c.danger }] }} /></div>
       </> : <div className="text-muted">-</div>}</div></Wait>
 }
 function Settings() {

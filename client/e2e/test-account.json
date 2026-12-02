@@ -1,0 +1,7 @@
+{
+  "_comment": "Throwaway accounts for the local e2e run only. The run uses its own database (faw_e2e), which it drops first.",
+  "database": "faw_e2e",
+  "port": 5055,
+  "farmer": { "name": "E2E Farmer", "email": "e2e-farmer@example.test", "password": "e2e-farmer-pass-01" },
+  "admin": { "email": "e2e-admin@example.test", "password": "e2e-admin-pass-01" }
+}
