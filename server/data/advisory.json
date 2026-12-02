@@ -1,0 +1,32 @@
+{
+  "risk": {
+    "low": {
+      "en": ["Continue regular field monitoring.", "Inspect maize leaves and whorls every few days.", "Keep a written record of field observations."],
+      "mr": ["शेताची नियमित पाहणी सुरू ठेवा.", "दर काही दिवसांनी मक्याची पाने आणि पोंग्याची (whorl) तपासणी करा.", "शेतातील निरीक्षणांची नोंद ठेवा."]
+    },
+    "medium": {
+      "en": ["Increase scouting frequency.", "Inspect affected plants for larvae and frass (droppings) inside the whorl.", "If symptoms persist, seek guidance from your agricultural officer."],
+      "mr": ["पिकाची पाहणी अधिक वेळा करा.", "बाधित झाडांच्या पोंग्यात अळ्या आणि विष्ठा (frass) आहे का ते तपासा.", "लक्षणे कायम राहिल्यास कृषी अधिकाऱ्यांचा सल्ला घ्या."]
+    },
+    "high": {
+      "en": ["Inspect the field as a priority.", "Contact your agricultural officer or a qualified crop specialist.", "Review integrated pest management (IPM) options; act on confirmed infestation using locally approved guidance and product labels."],
+      "mr": ["शेताची तातडीने पाहणी करा.", "कृषी अधिकारी किंवा पीक तज्ज्ञांशी संपर्क साधा.", "एकात्मिक कीड व्यवस्थापन (IPM) पर्यायांचा विचार करा; प्रादुर्भाव निश्चित झाल्यावर स्थानिक मान्यताप्राप्त शिफारशी व औषध लेबलनुसारच उपाययोजना करा."]
+    },
+    "unknown": {
+      "en": ["The evidence is insufficient. Retake a clear, well-lit photo of the leaf and whorl, and check that location and weather are available."],
+      "mr": ["पुरेशी माहिती नाही. पान आणि पोंग्याचा स्पष्ट, चांगल्या प्रकाशातील फोटो पुन्हा काढा आणि स्थान व हवामान माहिती उपलब्ध असल्याची खात्री करा."]
+    }
+  },
+  "education": [
+    { "id": "lifecycle", "title": {"en": "Life cycle", "mr": "जीवनचक्र"},
+      "body": {"en": "Fall Armyworm (Spodoptera frugiperda) passes through egg, six larval stages, pupa and moth. Eggs are laid in clusters on leaves; young larvae feed on leaf surfaces, older larvae feed inside the whorl.", "mr": "लष्करी अळी (Spodoptera frugiperda) अंडी, सहा अळी अवस्था, कोष आणि पतंग अशा अवस्थांतून जाते. अंडी पानांवर समूहाने घातली जातात; लहान अळ्या पानाचा पृष्ठभाग खातात, मोठ्या अळ्या पोंग्यात खातात."} },
+    { "id": "identify", "title": {"en": "Early identification", "mr": "लवकर ओळख"},
+      "body": {"en": "Look for an inverted pale 'Y' on the head, four dark spots in a square on the second-last abdominal segment, ragged feeding holes, windowpane damage on young leaves, and sawdust-like frass in the whorl.", "mr": "डोक्यावर उलटा फिकट 'Y', शेवटून दुसऱ्या खंडावर चौकोनात चार काळे ठिपके, पानांवर अनियमित छिद्रे, कोवळ्या पानांवर पारदर्शक (windowpane) खाल्लेले भाग आणि पोंग्यात भुश्यासारखी विष्ठा पाहा."} },
+    { "id": "scouting", "title": {"en": "Field scouting", "mr": "शेतातील पाहणी"},
+      "body": {"en": "Walk the field in a W pattern and inspect plants in several places. Check whorls early in the morning or late afternoon when larvae are more active.", "mr": "शेतात W आकारात फिरून अनेक ठिकाणची झाडे तपासा. अळ्या सकाळी लवकर किंवा संध्याकाळी अधिक सक्रिय असतात, तेव्हा पोंगे तपासा."} },
+    { "id": "traps", "title": {"en": "Pheromone traps", "mr": "फेरोमोन सापळे"},
+      "body": {"en": "Pheromone traps catch male moths and show when moths are active. Trap counts indicate moth activity, not the percentage of infested plants.", "mr": "फेरोमोन सापळ्यात नर पतंग अडकतात व पतंगांची हालचाल कळते. सापळ्यातील संख्या पतंगांची हालचाल दर्शवते, बाधित झाडांची टक्केवारी नव्हे."} },
+    { "id": "ipm", "title": {"en": "Integrated pest management", "mr": "एकात्मिक कीड व्यवस्थापन"},
+      "body": {"en": "Combine timely sowing, field sanitation, scouting, conserving natural enemies and biological options. Chemical treatment, if needed, must follow current locally approved labels and expert advice.", "mr": "वेळेवर पेरणी, शेत स्वच्छता, पाहणी, नैसर्गिक शत्रूंचे संवर्धन आणि जैविक पर्याय एकत्र वापरा. रासायनिक उपाय गरज असल्यास केवळ सध्याच्या स्थानिक मान्यताप्राप्त लेबल व तज्ज्ञ सल्ल्यानुसार करा."} }
+  ]
+}

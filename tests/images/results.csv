@@ -1,0 +1,16 @@
+group,file,verdict,detections
+faw,Lagarta_do_Cartucho_01.jpg,faw_larva_detected,larva 0.63; larval damage 0.29
+faw,Lagarta_do_Cartucho_02.jpg,faw_larva_detected,larva 0.57
+faw,Lagarta_do_Cartucho_03.jpg,faw_larva_detected,larva 0.85
+faw,Lagarta_do_Cartucho_03_collage_ver.jpg,faw_larva_detected,larva 0.86; larval damage 0.35; frass 0.31
+faw,Lagarta_do_Cartucho_04.jpg,faw_larva_detected,larva 0.81
+faw,Lagarta_do_Cartucho_05.jpg,faw_larva_detected,larva 0.67
+faw,Spodoptera_frugiperda__200211-0809_.jpg,faw_larva_detected,larva 0.54; frass 0.32; frass 0.29; frass 0.29; frass 0.28
+faw,Spodoptera_frugiperda_caterpillar01.jpg,suspected_faw_infestation,frass 0.38
+negative_non_maize,2023-09-28_15_01_59_Leaves_and_flowers_on_a_tomato_plant_along_High_Ac.jpg,no_visible_signs,
+negative_non_maize,Diabrotica_undecimpunctata_on_tomato_plant_2.jpg,no_visible_signs,
+negative_non_maize,HK_Mid-levels_High_Street_clubhouse_green_leaves_plant_February_2024_R12S_04.jpg,no_visible_signs,
+negative_other_pests,CSIRO_ScienceImage_7410_A_larva_of_Helicoverpa_armigera_the_worlds_wor.jpg,uncertain_more_photos_needed,larva 0.48
+negative_other_pests,First_instar_larva_Helicoverpa_armigera.jpg,suspected_faw_infestation,frass 0.39
+negative_other_pests,Helicoverpa_armigera__23361715924_.jpg,unsupported_image,
+negative_other_pests,Helicoverpa_armigera__23535139223_.jpg,unsupported_image,
