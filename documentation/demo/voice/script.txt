@@ -1,0 +1,18 @@
+Welcome. This project detects Fall Armyworm, or Lashkari Ali, in corn.
+React builds the website, Node and Express run the server, MongoDB stores data, and Python runs a trained YOLO version eight AI model.
+The home page shows the features, and also what the AI cannot do.
+You can choose from five colour themes.
+First, the farmer registers. Passwords are stored securely.
+A new dashboard is empty, with no fake numbers.
+Next, add a corn field with its location and sowing date. The app calculates crop age and growth stage.
+Now choose the field, upload a photo, and click analyse.
+The AI finds the larva and draws a box around it.
+A detected larva means high risk. The weather outlook is shown separately.
+The app gives practical advice, and the result can be downloaded as a PDF.
+Next, we test a corn plant with no visible pest. When the model finds nothing, it still advises us to keep checking the crop.
+The weather page shows a seven day forecast and how suitable it is for the pest.
+History saves every scan, and alerts show warnings.
+The guide explains the pest, and the whole app also works in Marathi.
+The admin manages users, views district results, and checks the AI service.
+Our app uses a trained model. Its accuracy can be improved further, and a trained weather prediction model is future work.
+To run it, install Python, Node and MongoDB. Double click start project dot bat, and open localhost five thousand. Thank you.

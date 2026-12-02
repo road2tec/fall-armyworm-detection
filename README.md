@@ -18,6 +18,10 @@ Or manually:
     cd server && npm install && copy .env.example .env && node index.js     (http://localhost:5000)
     cd client && npm install && npm run build                               (dev: npm run dev, port 5173)
 
+## After cloning
+The model weights are not stored in git. `start_project.bat` downloads them on first run, or run
+`python scripts/download_model.py` yourself (needs `huggingface_hub`, installed with `ultralytics` or via pip).
+
 ## Themes, tests and demo
 - Five switchable themes: see `documentation/THEMES.md`.
 - `cd server && npm test` (API) and `cd client && npm test` (themes); `npm run e2e` for the browser checks.

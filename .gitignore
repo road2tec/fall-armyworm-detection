@@ -21,3 +21,4 @@ documentation/demo/*.mp4
 documentation/demo/*.pdf
 documentation/demo/steps/
 documentation/demo/tmp/
+documentation/demo/voice/*.mp3

@@ -1,0 +1,128 @@
+[
+ {
+  "n": 1,
+  "start": 0,
+  "end": 4.61,
+  "expected": 3.9,
+  "text": "Welcome. This project detects Fall Armyworm, or Lashkari Ali, in corn."
+ },
+ {
+  "n": 2,
+  "start": 4.76,
+  "end": 12.62,
+  "expected": 6.6,
+  "text": "React builds the website, Node and Express run the server, MongoDB stores data, and Python runs a trained YOLO version eight AI model."
+ },
+ {
+  "n": 3,
+  "start": 12.77,
+  "end": 16.42,
+  "expected": 3.3,
+  "text": "The home page shows the features, and also what the AI cannot do."
+ },
+ {
+  "n": 4,
+  "start": 16.59,
+  "end": 18.63,
+  "expected": 2.1,
+  "text": "You can choose from five colour themes."
+ },
+ {
+  "n": 5,
+  "start": 18.74,
+  "end": 22.2,
+  "expected": 3.3,
+  "text": "First, the farmer registers. Passwords are stored securely."
+ },
+ {
+  "n": 6,
+  "start": 22.33,
+  "end": 25.17,
+  "expected": 2.5,
+  "text": "A new dashboard is empty, with no fake numbers."
+ },
+ {
+  "n": 7,
+  "start": 25.45,
+  "end": 31.27,
+  "expected": 5.4,
+  "text": "Next, add a corn field with its location and sowing date. The app calculates crop age and growth stage."
+ },
+ {
+  "n": 8,
+  "start": 31.35,
+  "end": 34.89,
+  "expected": 2.9,
+  "text": "Now choose the field, upload a photo, and click analyse."
+ },
+ {
+  "n": 9,
+  "start": 35.07,
+  "end": 38.2,
+  "expected": 2.6,
+  "text": "The AI finds the larva and draws a box around it."
+ },
+ {
+  "n": 10,
+  "start": 38.41,
+  "end": 42.69,
+  "expected": 4.0,
+  "text": "A detected larva means high risk. The weather outlook is shown separately."
+ },
+ {
+  "n": 11,
+  "start": 42.91,
+  "end": 47.09,
+  "expected": 3.8,
+  "text": "The app gives practical advice, and the result can be downloaded as a PDF."
+ },
+ {
+  "n": 12,
+  "start": 47.41,
+  "end": 54.53,
+  "expected": 6.4,
+  "text": "Next, we test a corn plant with no visible pest. When the model finds nothing, it still advises us to keep checking the crop."
+ },
+ {
+  "n": 13,
+  "start": 54.79,
+  "end": 58.98,
+  "expected": 4.0,
+  "text": "The weather page shows a seven day forecast and how suitable it is for the pest."
+ },
+ {
+  "n": 14,
+  "start": 59.2,
+  "end": 62.37,
+  "expected": 2.7,
+  "text": "History saves every scan, and alerts show warnings."
+ },
+ {
+  "n": 15,
+  "start": 62.45,
+  "end": 66.43,
+  "expected": 3.5,
+  "text": "The guide explains the pest, and the whole app also works in Marathi."
+ },
+ {
+  "n": 16,
+  "start": 66.86,
+  "end": 72.13,
+  "expected": 3.8,
+  "text": "The admin manages users, views district results, and checks the AI service."
+ },
+ {
+  "n": 17,
+  "start": 72.47,
+  "end": 79.61,
+  "expected": 6.3,
+  "text": "Our app uses a trained model. Its accuracy can be improved further, and a trained weather prediction model is future work."
+ },
+ {
+  "n": 18,
+  "start": 79.99,
+  "end": 88.9,
+  "expected": 6.7,
+  "text": "To run it, install Python, Node and MongoDB. Double click start project dot bat, and open localhost five thousand. Thank you."
+ }
+]

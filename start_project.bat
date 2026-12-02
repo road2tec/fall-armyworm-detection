@@ -7,6 +7,7 @@ echo [2/4] Installing dependencies (first run only)...
 if not exist server\node_modules (pushd server & call npm install & popd)
 if not exist client\node_modules (pushd client & call npm install & popd)
 python -m pip install -q -r requirements.txt
+if not exist models\detection\faw_yolov8s_v2.pt python scripts\download_model.py
 echo [3/4] Building client...
 if not exist client\dist (pushd client & call npm run build & popd)
 if not exist server\.env copy server\.env.example server\.env
